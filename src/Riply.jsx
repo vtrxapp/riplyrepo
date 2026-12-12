@@ -257,7 +257,7 @@ function RiplyMark({ size = 32, w, h, white = false, blue = false }) {
 // DATA
 // ─────────────────────────────────────────────────────────────
 const EVENTS = [
-  { id:1, trending:true, title:'Karaoke Night', org:'VW Social Club', orgInitial:'V', location:'3rd Floor, University Centre', date:'Jan 15 · 8:00 PM', fullDate:'Tuesday, January 15, 2026', timeRange:'8:00 PM – 1:00 AM (CST)', venue:'UMSU University Centre', room:'3rd Floor · Multipurpose Room', price:'Free', desc:'Join us for a night of karaoke with other students. Meet new people, show your talent, and enjoy free food & refreshments!', fullDesc:"Karaoke Night is all about music, laughter, and good vibes. Join us for an evening where the stage is open to everyone — whether you're a superstar singer or just here for the fun. Bring your friends, grab the mic, and show us your inner rock star. Free food and refreshments provided.", primary:'social', tags:['social'], badge:'Every Tuesday', likes:312, saves:540, shares:88, attendees:5000, rules:['Have fun and be yourself','Respect all performers','Keep it safe and inclusive','Follow venue guidelines','Respect university policies'] },
+  { id:1, trending:true, title:'Karaoke Night', org:'VW Social Club', orgInitial:'V', location:'3rd Floor, University Centre', date:'Jan 15 · 8:00 PM', fullDate:'Tuesday, January 15, 2026', timeRange:'8:00 PM – 1:00 AM (CST)', venue:'UMSU University Centre', room:'3rd Floor · Multipurpose Room', price:'Free', desc:'Join us for a night of karaoke with other students. Meet new people, show your talent and enjoy free food & refreshments!', fullDesc:"Karaoke Night is all about music, laughter and good vibes. Join us for an evening where the stage is open to everyone, whether you're a superstar singer or just here for the fun. Bring your friends, grab the mic and show us your inner rock star. Free food and refreshments provided.", primary:'social', tags:['social'], badge:'Every Tuesday', likes:312, saves:540, shares:88, attendees:5000, rules:['Have fun and be yourself','Respect all performers','Keep it safe and inclusive','Follow venue guidelines','Respect university policies'] },
 ];
 
 const SPACES = [
@@ -265,7 +265,7 @@ const SPACES = [
 ];
 
 const GROUPS = [
-  { id:1, name:'History Club', desc:'Explore the stories that shaped our world through talks, archives, and campus walking tours.', count:'2.4K', initial:'H', logoColor:'linear-gradient(135deg,#7C5CFF,#02B6FE)', cat:['culture'], state:'join', members:[{initial:'A',color:'#FF5A8A'},{initial:'J',color:'#0098F0'},{initial:'M',color:'#10B981'}] },
+  { id:1, name:'History Club', desc:'Explore the stories that shaped our world through talks, archives and campus walking tours.', count:'2.4K', initial:'H', logoColor:'linear-gradient(135deg,#7C5CFF,#02B6FE)', cat:['culture'], state:'join', members:[{initial:'A',color:'#FF5A8A'},{initial:'J',color:'#0098F0'},{initial:'M',color:'#10B981'}] },
 ];
 
 const CHATS = [
@@ -2057,31 +2057,31 @@ function HelpCenterScreen({ goBack, navigate, showToast }) {
   const FAQS = [
     // Events & Tickets
     { topic:'Events & Tickets', q:'How do I find events near me?', a:"Tap the Events tab at the bottom of the screen. Browse by category using the chips at the top, or use the search bar to find events by name, organiser, or location." },
-    { topic:'Events & Tickets', q:'How do I RSVP or buy a ticket?', a:"Open any event and tap \"Get Tickets\" or \"RSVP\". Choose your ticket type and quantity, complete checkout, and your ticket with QR code will appear instantly in My Tickets on your profile." },
+    { topic:'Events & Tickets', q:'How do I RSVP or buy a ticket?', a:"Open any event and tap \"Get Tickets\" or \"RSVP\". Choose your ticket type and quantity, complete checkout and your ticket with QR code will appear instantly in My Tickets on your profile." },
     { topic:'Events & Tickets', q:'Where do I find my tickets?', a:"Go to your Profile tab → My Tickets. All purchased and RSVP'd tickets are listed there with their QR codes ready for check-in." },
     { topic:'Events & Tickets', q:'Can I get a refund on a ticket?', a:"Refunds depend on the event organiser's policy. If refunds are allowed, go to My Tickets → tap the ticket → Request Refund. Requests must usually be made at least 24 hours before the event." },
     { topic:'Events & Tickets', q:'How does check-in work at the door?', a:"Show your QR code from My Tickets to the event organiser at the door. They'll scan it to verify and check you in instantly." },
     { topic:'Events & Tickets', q:'Can I transfer my ticket to someone else?', a:"Ticket transfers are not supported yet. If you can't attend, check the event's refund policy or contact the organiser directly." },
     { topic:'Events & Tickets', q:'Who can create events on Riply?', a:"Verified organisers and group admins can publish events. If you'd like to host an event, reach out to us via the Send Feedback option in your profile settings." },
     // Groups & Spaces
-    { topic:'Groups & Spaces', q:'How do I join a group?', a:"Go to the Discover tab and browse or search for groups. Tap a group to open it, then tap \"Join\". Private groups require admin approval — you'll get a notification once accepted." },
-    { topic:'Groups & Spaces', q:'How do I leave a group?', a:"Open the group page, tap the three-dot menu in the top right, and select \"Leave Group\". You can rejoin at any time unless the group is private." },
+    { topic:'Groups & Spaces', q:'How do I join a group?', a:"Go to the Discover tab and browse or search for groups. Tap a group to open it, then tap \"Join\". Private groups require admin approval, you'll get a notification once accepted." },
+    { topic:'Groups & Spaces', q:'How do I leave a group?', a:"Open the group page, tap the three-dot menu in the top right and select \"Leave Group\". You can rejoin at any time unless the group is private." },
     { topic:'Groups & Spaces', q:'What are Spaces?', a:"Spaces are live audio or video rooms hosted by students or organisers. You can join an active Space from the Spaces tab, listen in, or participate. Spaces end automatically when the host leaves." },
-    { topic:'Groups & Spaces', q:'How do I join a Space?', a:"Go to the Spaces tab, find a Space that's currently live or scheduled, and tap \"Join Space\". You'll be added to the participant list in real time." },
-    { topic:'Groups & Spaces', q:'Can I post in any group?', a:"You can post in groups you've joined. Some groups may have posting restrictions set by the admin — for example, only admins can post in announcement-only groups." },
+    { topic:'Groups & Spaces', q:'How do I join a Space?', a:"Go to the Spaces tab, find a Space that's currently live or scheduled and tap \"Join Space\". You'll be added to the participant list in real time." },
+    { topic:'Groups & Spaces', q:'Can I post in any group?', a:"You can post in groups you've joined. Some groups may have posting restrictions set by the admin, for example, only admins can post in announcement-only groups." },
     { topic:'Groups & Spaces', q:'How do I create a group?', a:"Group creation is currently available to verified accounts. Tap the \"+\" icon on the Discover tab or contact us via Send Feedback if you'd like to set up a group for your club or society." },
     // Account
-    { topic:'Account', q:'How do I update my profile?', a:"Go to the Profile tab → tap your name or avatar at the top → Edit Profile. You can update your name, university, year, programme, bio, and profile photo." },
+    { topic:'Account', q:'How do I update my profile?', a:"Go to the Profile tab → tap your name or avatar at the top → Edit Profile. You can update your name, university, year, programme, bio and profile photo." },
     { topic:'Account', q:'How do I change my password?', a:"Go to Profile & Settings → Privacy & Security → Change Password. Enter your current password and your new one twice, then tap Save." },
     { topic:'Account', q:'How do I make my profile private?', a:"Go to Profile & Settings → Privacy & Security → toggle on Private Profile. When private, only people you approve can see your activity and details." },
     { topic:'Account', q:'How do I delete my account?', a:"Account deletion is handled by our support team to ensure your data is fully removed. Email us at riplyapp@outlook.com with the subject \"Delete My Account\" and we'll process it within 7 days." },
-    { topic:'Account', q:'I forgot my password — what do I do?', a:"On the login screen tap \"Forgot Password\". Enter your email and we'll send a reset link. If you signed up with Google or Apple, use that login method instead." },
-    { topic:'Account', q:'Can I change my university after signing up?', a:"Yes — go to Edit Profile and update the University field. This helps us show you relevant events and groups for your campus." },
+    { topic:'Account', q:'I forgot my password, what do I do?', a:"On the login screen tap \"Forgot Password\". Enter your email and we'll send a reset link. If you signed up with Google or Apple, use that login method instead." },
+    { topic:'Account', q:'Can I change my university after signing up?', a:"Yes, go to Edit Profile and update the University field. This helps us show you relevant events and groups for your campus." },
     // Payments
     { topic:'Payments', q:'What payment methods are accepted?', a:"Riply accepts major credit and debit cards. Apple Pay and Google Pay support is coming soon. All payments are processed securely." },
     { topic:'Payments', q:'Is it safe to pay through Riply?', a:"Yes. All payments are encrypted and processed through a secure payment provider. Riply never stores your full card details." },
     { topic:'Payments', q:'Where can I see my payment history?', a:"Go to Profile & Settings → Payment Methods → Payment History to see all past transactions and receipts." },
-    { topic:'Payments', q:'I was charged but didn\'t receive my ticket — what do I do?', a:"This can happen if your connection dropped during checkout. Check My Tickets first — your ticket may already be there. If not, email riplyapp@outlook.com with your order details and we'll resolve it quickly." },
+    { topic:'Payments', q:'I was charged but didn\'t receive my ticket, what do I do?', a:"This can happen if your connection dropped during checkout. Check My Tickets first, your ticket may already be there. If not, email riplyapp@outlook.com with your order details and we'll resolve it quickly." },
     { topic:'Payments', q:'Are there booking fees on top of the ticket price?', a:"Any fees are shown clearly during checkout before you confirm payment. The price you see on the event page is the base ticket price." },
   ];
   const TOPICS = [
@@ -2451,16 +2451,16 @@ function FeedbackScreen({ goBack, showToast }) {
 // ─────────────────────────────────────────────────────────────
 function LegalScreen({ goBack, showToast }) {
   const TERMS = [
-    { heading:'1. Acceptance of Terms', body:'By creating a Riply account or using the app, you agree to these Terms of Service. Riply is provided for students, organizers, and campus staff to discover and manage campus events and communities.' },
+    { heading:'1. Acceptance of Terms', body:'By creating a Riply account or using the app, you agree to these Terms of Service. Riply is provided for students, organizers and campus staff to discover and manage campus events and communities.' },
     { heading:'2. Eligibility', body:'You must be a current student, faculty, or staff member of a participating institution and provide a valid school email address. You are responsible for keeping your login credentials secure.' },
     { heading:'3. Events & Tickets', body:'Only verified organizers and group admins may publish events. Ticket sales are processed through our payment partners. Refund eligibility is set by each organizer and shown at checkout.' },
-    { heading:'4. Community Conduct', body:"You agree to follow each group's rules and to treat other members respectfully. Harassment, spam, and illegal activity may result in content removal, suspension, or a permanent ban." },
+    { heading:'4. Community Conduct', body:"You agree to follow each group's rules and to treat other members respectfully. Harassment, spam and illegal activity may result in content removal, suspension, or a permanent ban." },
     { heading:'5. Content Ownership', body:'You retain rights to the content you post. By posting, you grant Riply a license to display that content within the app to other members of the relevant group or event.' },
     { heading:'6. Termination', body:'You may delete your account at any time from Settings. We may suspend accounts that violate these terms or pose a risk to the campus community.' },
   ];
   const PRIVACY = [
-    { heading:'1. Information We Collect', body:'We collect your name, school email, profile details, and activity within the app — such as events you RSVP to, groups you join, and posts you create.' },
-    { heading:'2. How We Use Your Data', body:"Your data powers your personalized feed, event recommendations, and engagement analytics shown to the organizers of events and groups you participate in. We never sell your personal data." },
+    { heading:'1. Information We Collect', body:'We collect your name, school email, profile details and activity within the app, such as events you RSVP to, groups you join and posts you create.' },
+    { heading:'2. How We Use Your Data', body:"Your data powers your personalized feed, event recommendations and engagement analytics shown to the organizers of events and groups you participate in. We never sell your personal data." },
     { heading:'3. What Organizers See', body:'Event organizers and group admins can see aggregate engagement (RSVPs, attendance, views) and the names of members who join or attend. They cannot see your password or payment details.' },
     { heading:'4. Location Services', body:'If you enable location, we use it to surface nearby events and spaces. You can turn this off anytime in Settings → Preferences → Location Services.' },
     { heading:'5. Data Security', body:'We use encryption in transit and at rest, and limit internal access to your data. No system is perfectly secure, so please use a strong, unique password.' },
@@ -2602,7 +2602,7 @@ function AboutScreen({ goBack, navigate, showToast }) {
         {/* Mission */}
         <div style={{ padding:'22px 18px 0' }}>
           <div style={{ fontSize:13.5, lineHeight:1.62, color:'#5B6473' }}>
-            Riply is the home for campus life. We help students discover events, join clubs and communities, buy tickets, and stay connected — while giving organizers the tools and insights to grow engagement on campus.
+            Riply is the home for campus life. We help students discover events, join clubs and communities, buy tickets and stay connected, while giving organizers the tools and insights to grow engagement on campus.
           </div>
         </div>
 
@@ -4758,7 +4758,7 @@ function EventDetailsScreen({ eventId, liked, toggleLike, saved, toggleSave, sha
         <HeaderBtn onClick={async () => {
           const shareData = {
             title: ev.title,
-            text: `${ev.title} — ${fmtDate(ev.fullDate || ev.full_date || ev.date)}${ev.time_range ? ' · ' + fmtRange(ev.time_range) : ''}`,
+            text: `${ev.title} · ${fmtDate(ev.fullDate || ev.full_date || ev.date)}${ev.time_range ? ' · ' + fmtRange(ev.time_range) : ''}`,
             url: window.location.href,
           };
           let didShare = false;
@@ -5421,12 +5421,12 @@ function SpaceDetailsScreen({ spaceId, goBack, navigate, showToast, spaceSaved, 
     return list;
   })();
 
-  const ABOUT_SHORT = `${sp.desc || sp.description || ""}. A recurring space open to all skill levels — come alone or bring friends.`;
-  const ABOUT_FULL  = `${sp.desc || sp.description || ""}. A recurring space open to all skill levels — come alone or bring friends. Hosted by ${sp.hostText || sp.host_text || "".replace('Created by ','').replace('Organized by ','')}, this space runs ${sp.time} for ${sp.duration} at ${sp.location}. All equipment is provided on site. Whether you're a beginner or experienced, everyone is welcome.`;
+  const ABOUT_SHORT = `${sp.desc || sp.description || ""}. A recurring space open to all skill levels, come alone or bring friends.`;
+  const ABOUT_FULL  = `${sp.desc || sp.description || ""}. A recurring space open to all skill levels, come alone or bring friends. Hosted by ${sp.hostText || sp.host_text || "".replace('Created by ','').replace('Organized by ','')}, this space runs ${sp.time} for ${sp.duration} at ${sp.location}. All equipment is provided on site. Whether you're a beginner or experienced, everyone is welcome.`;
 
   const RULES = [
     'Respect other participants',
-    'Arrive on time — late entries may not be permitted',
+    'Arrive on time, late entries may not be permitted',
     'Appropriate attire required',
     'No food or drink in the activity area',
   ];
@@ -5468,7 +5468,7 @@ function SpaceDetailsScreen({ spaceId, goBack, navigate, showToast, spaceSaved, 
                       letterSpacing:-0.4, color:C.ink, whiteSpace:'nowrap',
                       overflow:'hidden', textOverflow:'ellipsis' }}>{sp.title}</div>
         <HeaderBtn onClick={async () => {
-          const shareData = { title: sp.title, text: `${sp.title} — ${spDayLabel || ''}${sp.time ? ' · ' + sp.time : ''}`, url: window.location.href };
+          const shareData = { title: sp.title, text: `${sp.title} · ${spDayLabel || ''}${sp.time ? ' · ' + sp.time : ''}`, url: window.location.href };
           if (navigator.share) { try { await navigator.share(shareData); } catch {} }
           else { try { await navigator.clipboard.writeText(`${shareData.title}\n${shareData.text}\n${shareData.url}`); showToast('Space link copied to clipboard'); } catch { showToast('Could not share'); } }
         }}>
@@ -6689,14 +6689,14 @@ function ProfileScreen({ navigate, showToast, currentUser, saved }) {
           }
           if (typeof Notification === 'undefined') { showToast('Notifications not supported on this device'); return; }
           if (Notification.permission === 'denied') {
-            showToast('Notifications blocked — enable them in your browser settings');
+            showToast('Notifications blocked, enable them in your browser settings');
             return;
           }
           if (!import.meta.env.VITE_FIREBASE_API_KEY) { showToast('Firebase not configured'); return; }
           const { requestNotificationPermission } = await import('./lib/firebase.js');
           const token = await requestNotificationPermission(currentUser?.userId);
           if (token) { setPush(true); showToast('Push notifications enabled!'); }
-          else { showToast('Could not enable notifications — please try again'); }
+          else { showToast('Could not enable notifications, please try again'); }
         }},
         { icon:'#E4F7EC', iconStroke:'#15A34A', iconPath:'M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z', iconPath2:'m22 6-10 7L2 6', title:'Email Notifications', isToggle:true, toggleVal:emailNotif, onToggle:()=>{ const v=!emailNotif; setEmailNotif(v); localStorage.setItem('pref_email_notif', v); showToast(v ? 'Email notifications enabled' : 'Email notifications disabled'); } },
         { icon:'#FFF6E9', iconStroke:'#F59E0B', iconPath:'M12 2L15.09 8.26 22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z', title:'Reminders', isToggle:true, toggleVal:reminders, onToggle:()=>{ const v=!reminders; setReminders(v); localStorage.setItem('pref_reminders', v); showToast(v ? 'Reminders enabled' : 'Reminders disabled'); } },
@@ -7175,7 +7175,7 @@ function AuthScreen({ setScreen, showToast, initialStep, initialRole, currentUse
   const ROLES = [
     { id:'student',   title:'Student',         sub:'Discover events, join groups and buy tickets.',            color:'#0098F0', bg:'#E9F6FF' },
     { id:'organizer', title:'Event Organizer',  sub:'Create and manage ticketed events on campus.',            color:'#7C5CFF', bg:'#F1ECFF' },
-    { id:'admin',     title:'Group Admin',      sub:'Run a campus club — post, moderate and manage members.',  color:'#15A34A', bg:'#E4F7EC' },
+    { id:'admin',     title:'Group Admin',      sub:'Run a campus club: post, moderate and manage members.',  color:'#15A34A', bg:'#E4F7EC' },
   ];
 
   // The role step is now reached before signup (from the welcome screen's
@@ -8399,7 +8399,7 @@ function CreateGroupScreen({ goBack, navigate, navigateReplace, showToast, curre
   const CATS = APP_CATEGORIES;
   const DEF_RULES = [
     'Be respectful and constructive',
-    'Original work only — credit sources',
+    'Original work only: credit sources',
     'No spam or self-promotion',
     'Keep discussions on-topic',
   ];
@@ -9344,7 +9344,7 @@ function CreateSpaceScreen({ goBack, navigateReplace, showToast, currentUser, gr
             const { data: groupRow, error: groupErr } = await supabase.from('groups')
               .select('name, avatar_url, logo_color').eq('id', effectiveGroupId).single();
             if (groupErr || !groupRow) {
-              showToast('Could not load group info — creating as a personal space instead.');
+              showToast('Could not load group info, creating as a personal space instead.');
             } else {
               hostText = groupRow.name || hostText;
               hostAvatar = groupRow.avatar_url || null;
@@ -9870,7 +9870,7 @@ function CreateEventScreen({ goBack, navigate, navigateReplace, showToast, curre
       showToast('Draft saved');
       navigateReplace('event-manager');
     } else if (status === 'pending') {
-      showToast('Submitted for approval — an admin will review it before it goes live');
+      showToast('Submitted for approval, an admin will review it before it goes live');
       navigateReplace('event-manager');
     } else if (isLeavingDraft) {
       // Don't let a generic success toast silently overwrite the more
@@ -10191,7 +10191,7 @@ function CreateEventScreen({ goBack, navigate, navigateReplace, showToast, curre
           <EventLabel>About</EventLabel>
           <textarea
             value={about} onChange={e => setAbout(e.target.value)}
-            placeholder="Describe your event — who should come, what to expect, what to bring…"
+            placeholder="Describe your event: who should come, what to expect, what to bring…"
             style={{ width:'100%', boxSizing:'border-box', minHeight:96,
                      border:`1.5px solid ${C.border}`, borderRadius:14, background:C.card,
                      padding:14, fontSize:12.5, fontWeight:500, lineHeight:1.6,
@@ -11677,7 +11677,7 @@ function GroupEditScreen({ groupId, editTab, goBack, showToast, currentUser }) {
   const [category,   setCategory]   = useState((staticG.cat || staticG.category || [])?.[0] || 'academic');
   const [visibility, setVisibility] = useState(staticG.privacy || 'public');
   const [perms,      setPerms]      = useState({ membersPost:true, requireApproval:false, allowInvites:true });
-  const [rules,      setRules]      = useState(staticG.rules?.length ? [...staticG.rules] : ['Be respectful and constructive','Original work only — credit sources','No spam or self-promotion','Keep feedback kind and specific']);
+  const [rules,      setRules]      = useState(staticG.rules?.length ? [...staticG.rules] : ['Be respectful and constructive','Original work only: credit sources','No spam or self-promotion','Keep feedback kind and specific']);
   const [ruleDraft,  setRuleDraft]  = useState('');
   const [social,     setSocial]     = useState({ instagram:'', tiktok:'', website:'', discord:'', mail:'', reddit:'' });
   const [saving,     setSaving]     = useState(false);
@@ -12199,7 +12199,7 @@ function GroupEditScreen({ groupId, editTab, goBack, showToast, currentUser }) {
 
             <div style={{ marginTop:14, background:'#F8FAFC', borderRadius:16, padding:'14px 16px' }}>
               <div style={{ fontSize:12, color:C.subtle, lineHeight:1.6 }}>
-                📊 More detailed analytics — post reach, member activity charts, and retention metrics — will be available in the Riply admin dashboard.
+                📊 More detailed analytics, including post reach, member activity charts and retention metrics, will be available in the Riply admin dashboard.
               </div>
             </div>
           </div>
@@ -12285,7 +12285,7 @@ function CheckInScreen({ eventId, goBack, showToast, navigate }) {
       // forever, freezing the scanner for the rest of the session with no
       // recovery short of a reload.
       console.error('[handleScan] error:', err);
-      showResult({ valid:false, name:null, reason: 'Scan failed — try again' });
+      showResult({ valid:false, name:null, reason: 'Scan failed, try again' });
     } finally {
       processingRef.current = false;
     }
@@ -12320,7 +12320,7 @@ function CheckInScreen({ eventId, goBack, showToast, navigate }) {
         }
         tick();
       } catch {
-        if (!cancelled) setCameraError('Camera unavailable — check browser permissions, or check in manually below.');
+        if (!cancelled) setCameraError('Camera unavailable, check browser permissions, or check in manually below.');
       }
     })();
     return () => {
@@ -13667,7 +13667,7 @@ function WeeklyDigestScreen({ goBack, navigate, showToast }) {
           </div>
           <div style={{ position:'relative', fontSize:23, fontWeight:700, letterSpacing:-0.5,
                         color:'#fff', marginTop:16, lineHeight:1.2 }}>
-            Hey Jane — here's what's happening on campus this week 👋
+            Hey Jane, here's what's happening on campus this week 👋
           </div>
           <div style={{ position:'relative', fontSize:13, color:'rgba(255,255,255,0.85)',
                         marginTop:8 }}>
@@ -13789,7 +13789,7 @@ function WeeklyDigestScreen({ goBack, navigate, showToast }) {
                             marginTop:8 }}>Photography Collective</div>
               <div style={{ fontSize:12.5, lineHeight:1.5,
                             color:'rgba(255,255,255,0.7)', marginTop:6 }}>
-                320 students sharing campus shots, weekly photo walks, and gear swaps.
+                320 students sharing campus shots, weekly photo walks and gear swaps.
                 Spots are filling fast for the spring exhibition.
               </div>
               <button onClick={() => navigate('group-profile', {groupId: 4})} style={{
@@ -14224,7 +14224,7 @@ function TicketsScreen({ eventId, goBack, navigate, showToast }) {
               // record itself didn't save, since saveTicket already showed
               // its own generic toast which doesn't fit a completed payment.
               const saved = await saveTicket(true, paymentIntentId);
-              if (!saved) showToast('Payment received, but we had trouble saving your ticket — contact support if it doesn\'t appear in My Tickets.');
+              if (!saved) showToast('Payment received, but we had trouble saving your ticket, contact support if it doesn\'t appear in My Tickets.');
               setStep('success');
             }}
             onError={(msg) => { setStripeError(msg); setStep('failed'); }}

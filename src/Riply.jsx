@@ -4731,6 +4731,24 @@ function EventDetailsScreen({ eventId, liked, toggleLike, saved, toggleSave, sha
 
   const attendeeCount = ev.attendee_count || ev.attendees || 0;
 
+  // Small sample of attendee faces for the "Attending" card's avatar stack --
+  // there's no per-event attendee roster table to read from, so this is a
+  // deterministic (not random-per-render) sample of real user rows, purely
+  // for the social-proof visual. Only fetched once there's actually a
+  // meaningful crowd to represent.
+  const [attendeeAvatars, setAttendeeAvatars] = useState([]);
+  useEffect(() => {
+    if (!ev.id || attendeeCount < 5) { setAttendeeAvatars([]); return; }
+    let cancelled = false;
+    supabase.from('users').select('id,name,avatar_url,avatar_color').order('id', { ascending: true }).limit(5)
+      .then(({ data, error }) => {
+        if (cancelled) return;
+        if (error) { console.error('[event-details] failed to load attendee avatars:', error); return; }
+        setAttendeeAvatars(data || []);
+      });
+    return () => { cancelled = true; };
+  }, [ev.id, attendeeCount]);
+
   const HeaderBtn = ({ onClick, children }) => (
     <button onClick={onClick} style={{ width:38, height:38, border:'none', borderRadius:12,
       background:C.chip, display:'flex', alignItems:'center', justifyContent:'center',
@@ -5134,6 +5152,31 @@ function EventDetailsScreen({ eventId, liked, toggleLike, saved, toggleSave, sha
               </svg>
               <span style={{ fontSize:14, fontWeight:700, color:C.ink }}>Attending</span>
             </div>
+            {attendeeAvatars.length > 0 && (
+              <div style={{ display:'flex', marginBottom:10 }}>
+                {attendeeAvatars.map((a, i) => {
+                  const avInitials = a.name ? a.name.split(' ').map(n=>n[0]).join('').slice(0,2).toUpperCase() : '?';
+                  return (
+                    <div key={a.id} style={{ width:30, height:30, borderRadius:'50%', flexShrink:0,
+                      marginLeft: i===0 ? 0 : -9, border:`2px solid ${C.card}`, overflow:'hidden',
+                      background: a.avatar_color || C.grad, display:'flex', alignItems:'center',
+                      justifyContent:'center', zIndex: attendeeAvatars.length - i }}>
+                      {a.avatar_url
+                        ? <img src={a.avatar_url} alt="" style={{ width:'100%', height:'100%', objectFit:'cover' }}/>
+                        : <span style={{ fontSize:11, fontWeight:700, color:'#fff' }}>{avInitials}</span>}
+                    </div>
+                  );
+                })}
+                {attendeeCount > attendeeAvatars.length && (
+                  <div style={{ width:30, height:30, borderRadius:'50%', flexShrink:0,
+                    marginLeft:-9, border:`2px solid ${C.card}`, overflow:'hidden',
+                    background:'#6B7385', display:'flex', alignItems:'center',
+                    justifyContent:'center', zIndex:0 }}>
+                    <span style={{ fontSize:10, fontWeight:700, color:'#fff' }}>+{attendeeCount - attendeeAvatars.length}</span>
+                  </div>
+                )}
+              </div>
+            )}
             <div style={{ fontSize:12, color:'#6B7385' }}>
               <span style={{ fontWeight:700, color:C.body }}>{attendeeCount} attending</span>
             </div>

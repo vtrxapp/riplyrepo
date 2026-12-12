@@ -65,7 +65,7 @@ function SplashScreen({ ready, onDone }) {
 
   return (
     <div style={{
-      position: 'fixed', inset: 0, background: '#fff',
+      position: 'absolute', inset: 0, background: '#fff',
       display: 'flex', alignItems: 'center', justifyContent: 'center',
       transition: 'opacity 0.5s ease',
       opacity: fading ? 0 : 1,

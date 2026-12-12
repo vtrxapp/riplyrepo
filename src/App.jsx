@@ -77,10 +77,18 @@ function SplashScreen({ ready, onDone }) {
   )
 }
 
+const isDemo = import.meta.env.VITE_DEMO_MODE === 'true'
+
 export default function App() {
   const { isLoaded } = useAuth()
   const [splashDone, setSplashDone] = useState(false)
   const [clerkTimedOut, setClerkTimedOut] = useState(false)
+  // The demo's clerkShim resolves isLoaded synchronously (no real network
+  // round-trip to wait on), which made the splash flash for a single frame
+  // before fading out -- effectively invisible. A real auth check never
+  // resolves this fast, so this floor just restores the branded pause a
+  // production load would naturally have.
+  const [demoMinTimeElapsed, setDemoMinTimeElapsed] = useState(!isDemo)
 
   // If Clerk's script is blocked or unusually slow, don't spin on the splash
   // forever — proceed into the app after a generous timeout. Screens that
@@ -91,7 +99,13 @@ export default function App() {
     return () => clearTimeout(timer)
   }, [isLoaded])
 
-  const authReady = isLoaded || clerkTimedOut
+  useEffect(() => {
+    if (!isDemo) return
+    const timer = setTimeout(() => setDemoMinTimeElapsed(true), 1400)
+    return () => clearTimeout(timer)
+  }, [])
+
+  const authReady = (isLoaded || clerkTimedOut) && demoMinTimeElapsed
   const ready = splashDone
   // Stable across renders -- an inline arrow function here would give
   // SplashScreen's effect a new onDone reference on every App re-render

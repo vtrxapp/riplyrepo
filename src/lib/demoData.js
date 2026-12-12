@@ -53,11 +53,11 @@ const GRAD = {
 };
 
 // ─────────────────────────────────────────────
-// Users — demo visitor is "Jordan Blake" (u1)
+// Users — demo visitor is "Nhamo Masanganise" (u1)
 // ─────────────────────────────────────────────
 const users = [
-  { id: 'u1', name: 'Jordan Blake', email: 'jordan.blake@riply.app', avatar_url: avatar(12), avatar_color: GRAD.blue,
-    role: 'student', university: 'Riply University', campus: 'Main Campus', program: 'Media & Communications', year: '3rd Year' },
+  { id: 'u1', name: 'Nhamo Masanganise', email: 'nhamo.masanganise@riply.app', avatar_url: avatar(12), avatar_color: GRAD.blue,
+    role: 'organizer', university: 'Riply University', campus: 'Main Campus', program: 'Media & Communications', year: '3rd Year' },
   { id: 'u2', name: 'Maya Chen', email: 'maya.chen@riply.app', avatar_url: avatar(5), avatar_color: GRAD.pink,
     role: 'student', university: 'Riply University', campus: 'Main Campus', program: 'Fine Arts', year: '4th Year' },
   { id: 'u3', name: 'Liam Carter', email: 'liam.carter@riply.app', avatar_url: avatar(14), avatar_color: GRAD.green,
@@ -148,33 +148,48 @@ const groups = [
     social_links: {},
     archived: false, created_at: ago(300),
   },
+  {
+    id: 'g7', name: 'Zimbabwean Students Association', initial: 'Z',
+    description: 'A home away from home for Zimbabwean students — Heritage Day celebrations, Shona & Ndebele language nights, braais, and a community that\'s always got your back.',
+    privacy: 'public', category: ['community'], logo_color: GRAD.green,
+    cover_url: photo('photo-1523805009345-7448845a9e53'), avatar_url: null,
+    admin_id: 'u1', member_count: 46, post_count: 0, event_count: 0,
+    rules: ['Respect every culture and background', 'Keep Heritage Day prep details in the group until the reveal', 'All Zimbabwean students and friends welcome, no registration required'],
+    permissions: { membersPost: true, requireApproval: false, allowInvites: true },
+    social_links: { instagram: 'zsa.riply', whatsapp: 'chat.whatsapp.com/zsariply' },
+    archived: false, created_at: ago(230),
+  },
 ];
 
 const group_members = [
-  // g1 — Founders & Makers (Jordan is admin)
+  // g1 — Founders & Makers (Nhamo is admin)
   { group_id: 'g1', user_id: 'u1', role: 'admin', status: 'approved', joined_at: ago(260), last_post_read_at: ago(3) },
   { group_id: 'g1', user_id: 'u7', role: 'member', status: 'approved', joined_at: ago(200), last_post_read_at: ago(10) },
   { group_id: 'g1', user_id: 'u8', role: 'member', status: 'approved', joined_at: ago(150), last_post_read_at: ago(1) },
   { group_id: 'g1', user_id: 'u9', role: 'member', status: 'approved', joined_at: ago(90), last_post_read_at: ago(40) },
   { group_id: 'g1', user_id: 'u10', role: 'pending', joined_at: ago(1) },
-  // g2 — Lens Collective (Jordan is a member)
+  // g2 — Lens Collective (Nhamo is a member)
   { group_id: 'g2', user_id: 'u2', role: 'admin', status: 'approved', joined_at: ago(410) },
   { group_id: 'g2', user_id: 'u1', role: 'member', status: 'approved', joined_at: ago(95), last_post_read_at: ago(6) },
   { group_id: 'g2', user_id: 'u8', role: 'member', status: 'approved', joined_at: ago(70) },
-  // g3 — Women Who Build (Jordan is NOT a member)
+  // g3 — Women Who Build (Nhamo is NOT a member)
   { group_id: 'g3', user_id: 'u4', role: 'admin', status: 'approved', joined_at: ago(190) },
   { group_id: 'g3', user_id: 'u8', role: 'member', status: 'approved', joined_at: ago(80) },
-  // g4 — Trailblazers Hiking Club (Jordan is a member)
+  // g4 — Trailblazers Hiking Club (Nhamo is a member)
   { group_id: 'g4', user_id: 'u3', role: 'admin', status: 'approved', joined_at: ago(520) },
   { group_id: 'g4', user_id: 'u1', role: 'member', status: 'approved', joined_at: ago(300), last_post_read_at: ago(14) },
   { group_id: 'g4', user_id: 'u9', role: 'member', status: 'approved', joined_at: ago(200) },
   { group_id: 'g4', user_id: 'u10', role: 'member', status: 'approved', joined_at: ago(60) },
-  // g5 — Frame & Reel (Jordan is NOT a member)
+  // g5 — Frame & Reel (Nhamo is NOT a member)
   { group_id: 'g5', user_id: 'u5', role: 'admin', status: 'approved', joined_at: ago(140) },
   { group_id: 'g5', user_id: 'u7', role: 'member', status: 'approved', joined_at: ago(100) },
-  // g6 — The Debate Chamber (Jordan is a member)
+  // g6 — The Debate Chamber (Nhamo is a member)
   { group_id: 'g6', user_id: 'u6', role: 'admin', status: 'approved', joined_at: ago(300) },
   { group_id: 'g6', user_id: 'u1', role: 'member', status: 'approved', joined_at: ago(120), last_post_read_at: ago(0, 20) },
+  // g7 — Zimbabwean Students Association (Nhamo is admin)
+  { group_id: 'g7', user_id: 'u1', role: 'admin', status: 'approved', joined_at: ago(230), last_post_read_at: ago(0, 8) },
+  { group_id: 'g7', user_id: 'u8', role: 'member', status: 'approved', joined_at: ago(180) },
+  { group_id: 'g7', user_id: 'u10', role: 'member', status: 'approved', joined_at: ago(50) },
 ];
 
 // ─────────────────────────────────────────────
@@ -190,6 +205,8 @@ const events = (() => {
   const t4 = atDay(4, 15, 0);
   const t21 = atDay(21, 9, 0);
   const t24 = atDay(24, 18, 0);
+  const t0zim = atDay(0, 20, 0);
+  const t6zim = atDay(6, 18, 30);
   return [
     { id: 'e1', title: 'Founders Pitch Night', description: 'Five student founders, five minutes each, real feedback from a panel of campus entrepreneurs-in-residence. Free pizza.', full_desc: 'Five student founders, five minutes each, real feedback from a panel of campus entrepreneurs-in-residence. Free pizza. Come to pitch or just to watch and ask questions — either way you\'ll leave with a sharper sense of what makes an idea land.',
       category: 'entrepreneurship', tags: ['entrepreneurship'], location: 'Innovation Hub, Room 204', venue: 'Innovation Hub', room: '204', is_online: false,
@@ -200,7 +217,7 @@ const events = (() => {
     { id: 'e2', title: 'Campus Career Fair 2027', description: 'Over 40 employers on campus for a day — internships, grad roles, and a resume clinic running all afternoon.',
       category: 'career', tags: ['career'], location: 'Great Hall', venue: 'Great Hall', room: null, is_online: false,
       ...t5, start_time: fmt12(10, 0), time_range: `${fmt12(10, 0)} – ${fmt12(16, 0)}`, image_url: photo('photo-1515169067868-5387ec356754'),
-      price: 'Free', capacity: null, group_id: null, is_public: true, user_id: 'u1', org: 'Jordan Blake', org_initial: 'J',
+      price: 'Free', capacity: null, group_id: null, is_public: true, user_id: 'u1', org: 'Nhamo Masanganise', org_initial: 'N',
       attendee_count: 612, likes: 204, saves: 150, shares: 61, trending: true, views_count: 2300, status: 'published', created_at: ago(20) },
 
     { id: 'e3', title: 'Golden Hour Photo Walk', description: 'A relaxed walk through the botanical gardens right as the light turns gold. All skill levels, phone cameras welcome.',
@@ -249,9 +266,27 @@ const events = (() => {
     { id: 'e10', title: 'Battle of the Bands: Campus Finals', description: 'Six student bands, one trophy. Doors open early for the food trucks — this one sells out every year.',
       category: 'festival', tags: ['festival'], location: 'Quad Amphitheater', venue: 'Quad Amphitheater', room: null, is_online: false,
       ...t4, start_time: fmt12(15, 0), time_range: `${fmt12(15, 0)} – ${fmt12(22, 0)}`, image_url: photo('photo-1540575467063-178a50c2df87'),
-      price: '10', capacity: 500, group_id: null, is_public: true, user_id: 'u1', org: 'Jordan Blake', org_initial: 'J',
+      price: '10', capacity: 500, group_id: null, is_public: true, user_id: 'u1', org: 'Nhamo Masanganise', org_initial: 'N',
       attendee_count: 318, likes: 140, saves: 88, shares: 34, trending: true, views_count: 1850, status: 'published', created_at: ago(30),
       original_price: '15' },
+
+    { id: 'e11', title: 'Zimbabwe Heritage Day Celebration', description: 'Traditional dress, mbira music, a Shona/Ndebele poetry reading, and a braai to close out the night. Our biggest night of the semester.',
+      category: 'culture', tags: ['culture'], location: 'Great Hall', venue: 'Great Hall', room: null, is_online: false,
+      ...atDay(-14, 18, 0), start_time: fmt12(18, 0), time_range: `${fmt12(18, 0)} – ${fmt12(22, 0)}`, image_url: photo('photo-1523805009345-7448845a9e53'),
+      price: 'Free', capacity: 200, group_id: 'g7', is_public: true, user_id: 'u1', org: 'Zimbabwean Students Association', org_initial: 'Z',
+      attendee_count: 164, likes: 92, saves: 30, shares: 21, trending: false, views_count: 980, status: 'published', created_at: ago(40) },
+
+    { id: 'e12', title: 'Shona & Ndebele Language Exchange Night', description: 'Casual conversation practice over tea and chimodzi — beginners welcome, no pressure, just community.',
+      category: 'community', tags: ['community'], location: 'International Student Lounge', venue: 'International Student Lounge', room: null, is_online: false,
+      ...t6zim, start_time: fmt12(18, 30), time_range: `${fmt12(18, 30)} – ${fmt12(20, 0)}`, image_url: photo('photo-1529390079861-591de354faf5'),
+      price: 'Free', capacity: 40, group_id: 'g7', is_public: true, user_id: 'u1', org: 'Zimbabwean Students Association', org_initial: 'Z',
+      attendee_count: 26, likes: 14, saves: 9, shares: 1, trending: false, views_count: 120, status: 'published', created_at: ago(6) },
+
+    { id: 'e13', title: 'Zim Vibes: Afrobeat, Amapiano & Sungura Night', description: 'DJ sets running sungura, amapiano, and afrobeat back to back all night — doors at 8, no cover before 9.',
+      category: 'festival', tags: ['festival'], location: 'Student Union Ballroom', venue: 'Student Union Ballroom', room: null, is_online: false,
+      ...t0zim, start_time: fmt12(20, 0), time_range: `${fmt12(20, 0)} – ${fmt12(23, 59)}`, image_url: photo('photo-1470225620780-dba8ba36b745'),
+      price: '12', capacity: 200, group_id: null, is_public: true, user_id: 'u1', org: 'Nhamo Masanganise', org_initial: 'N',
+      attendee_count: 96, likes: 58, saves: 22, shares: 9, trending: true, views_count: 740, status: 'published', created_at: ago(10) },
   ];
 })();
 
@@ -347,7 +382,7 @@ const posts = [
     images: [photo('photo-1452587925148-ce544e77e70d')], created_at: ago(4) },
 
   { id: 'p7', group_id: 'g2', user_id: 'u1', content: 'Finally got a shot I\'m proud of with the club\'s 50mm — thanks to whoever left the lens cleaning kit in the gear closet, lifesaver.', text: 'Finally got a shot I\'m proud of with the club\'s 50mm — thanks to whoever left the lens cleaning kit in the gear closet, lifesaver.',
-    author_name: 'Jordan Blake', author_initial: 'J', author_color: GRAD.blue, avatar_url: avatar(12), author_is_group: false,
+    author_name: 'Nhamo Masanganise', author_initial: 'N', author_color: GRAD.blue, avatar_url: avatar(12), author_is_group: false,
     status: 'published', likes_count: 21, comment_count: 2, created_at: ago(6) },
 
   { id: 'p8', group_id: 'g2', user_id: 'u8', content: 'Reminder: portrait lighting workshop is paid ($15) to cover studio time, but we\'ve got two scholarship spots — comment if you\'d like one, no questions asked.', text: 'Reminder: portrait lighting workshop is paid ($15) to cover studio time, but we\'ve got two scholarship spots — comment if you\'d like one, no questions asked.',
@@ -373,7 +408,7 @@ const posts = [
     status: 'published', likes_count: 11, comment_count: 4, created_at: ago(2) },
 
   { id: 'p13', group_id: 'g6', user_id: 'u1', content: 'Does anyone have the judging rubric from last year\'s invitational? Trying to calibrate my prep against how we\'ll actually be scored.', text: 'Does anyone have the judging rubric from last year\'s invitational? Trying to calibrate my prep against how we\'ll actually be scored.',
-    author_name: 'Jordan Blake', author_initial: 'J', author_color: GRAD.blue, avatar_url: avatar(12), author_is_group: false,
+    author_name: 'Nhamo Masanganise', author_initial: 'N', author_color: GRAD.blue, avatar_url: avatar(12), author_is_group: false,
     status: 'published', likes_count: 5, comment_count: 2, created_at: ago(5) },
 
   { id: 'p14', group_id: 'g3', user_id: 'u4', content: 'Demo Day lineup is locked — 9 projects, 5 minutes each, and a panel of alumni now working at some genuinely great companies. So proud of this cohort.', text: 'Demo Day lineup is locked — 9 projects, 5 minutes each, and a panel of alumni now working at some genuinely great companies. So proud of this cohort.',
@@ -390,12 +425,12 @@ const posts = [
 const post_comments = [
   { id: 'cm1', post_id: 'p1', user_id: 'u9', content: 'Can\'t wait, see you all there!', author_name: 'Marcus Webb', author_initial: 'M', author_color: GRAD.orange, author_avatar_url: avatar(52), likes_count: 2, created_at: ago(0, 5) },
   { id: 'cm2', post_id: 'p1', user_id: 'u8', content: 'Is there still a sign-up sheet for pitching or is it full?', author_name: 'Sophia Patel', author_initial: 'S', author_color: GRAD.pink, author_avatar_url: avatar(47), likes_count: 0, created_at: ago(0, 4) },
-  { id: 'cm3', post_id: 'p1', user_id: 'u1', content: 'A couple slots left — DM me!', author_name: 'Jordan Blake', author_initial: 'J', author_color: GRAD.blue, author_avatar_url: avatar(12),
+  { id: 'cm3', post_id: 'p1', user_id: 'u1', content: 'A couple slots left — DM me!', author_name: 'Nhamo Masanganise', author_initial: 'N', author_color: GRAD.blue, author_avatar_url: avatar(12),
     reply_to_id: 'cm2', reply_to_name: 'Sophia Patel', likes_count: 1, created_at: ago(0, 3) },
-  { id: 'cm4', post_id: 'p6', user_id: 'u1', content: 'The third one is incredible, what lens?', author_name: 'Jordan Blake', author_initial: 'J', author_color: GRAD.blue, author_avatar_url: avatar(12), likes_count: 3, created_at: ago(4) },
+  { id: 'cm4', post_id: 'p6', user_id: 'u1', content: 'The third one is incredible, what lens?', author_name: 'Nhamo Masanganise', author_initial: 'N', author_color: GRAD.blue, author_avatar_url: avatar(12), likes_count: 3, created_at: ago(4) },
   { id: 'cm5', post_id: 'p6', user_id: 'u2', content: 'Club\'s 85mm 1.8 — borrow it any time!', author_name: 'Maya Chen', author_initial: 'M', author_color: GRAD.pink, author_avatar_url: avatar(5),
-    reply_to_id: 'cm4', reply_to_name: 'Jordan Blake', likes_count: 2, created_at: ago(3, 20) },
-  { id: 'cm6', post_id: 'p9', user_id: 'u1', content: 'Setting an alarm right now, see you at the trailhead!', author_name: 'Jordan Blake', author_initial: 'J', author_color: GRAD.blue, author_avatar_url: avatar(12), likes_count: 1, created_at: ago(0, 12) },
+    reply_to_id: 'cm4', reply_to_name: 'Nhamo Masanganise', likes_count: 2, created_at: ago(3, 20) },
+  { id: 'cm6', post_id: 'p9', user_id: 'u1', content: 'Setting an alarm right now, see you at the trailhead!', author_name: 'Nhamo Masanganise', author_initial: 'N', author_color: GRAD.blue, author_avatar_url: avatar(12), likes_count: 1, created_at: ago(0, 12) },
 ];
 
 // ─────────────────────────────────────────────
@@ -408,7 +443,7 @@ const chats = [
     last_message: 'Thank you so much for the feedback on my deck 🙏', last_message_at: ago(1), last_message_sender_id: 'u8' },
   { id: 'c3', name: null, initial: null, color: null, group_id: null,
     last_message: 'Perfect, I\'ll bring the trekking poles', last_message_at: ago(5), last_message_sender_id: 'u1' },
-  // Group admin / UMSU support thread for g1 (Jordan is g1's admin) — shows
+  // Group admin / UMSU support thread for g1 (Nhamo is g1's admin) — shows
   // off the group-admin chat icon badge built this session.
   { id: 'c4', name: 'UMSU Support', initial: 'U', color: GRAD.blue, group_id: 'g1',
     last_message: 'Approved — your room booking for Founders Pitch Night is confirmed through the semester.', last_message_at: ago(0, 1), last_message_sender_id: 'support-1' },
@@ -430,7 +465,7 @@ const messages = [
   { id: 'm2', chat_id: 'c1', sender_id: 'u1', content: 'Yep, borrowed one from the front desk — you\'re all set for tonight.', created_at: ago(0, 4) },
   { id: 'm3', chat_id: 'c1', sender_id: 'u9', content: 'Sounds good, see you at the pitch night tonight!', created_at: ago(0, 2) },
 
-  { id: 'm4', chat_id: 'c2', sender_id: 'u8', content: 'Hi Jordan! Loved your feedback after last week\'s session.', created_at: ago(1, 4) },
+  { id: 'm4', chat_id: 'c2', sender_id: 'u8', content: 'Hi Nhamo! Loved your feedback after last week\'s session.', created_at: ago(1, 4) },
   { id: 'm5', chat_id: 'c2', sender_id: 'u1', content: 'Of course — your framing of the problem was already really strong, just tighten the ask at the end.', created_at: ago(1, 2) },
   { id: 'm6', chat_id: 'c2', sender_id: 'u8', content: 'Thank you so much for the feedback on my deck 🙏', created_at: ago(1) },
 
@@ -465,7 +500,27 @@ const blocked_users = [];
 const post_shares = [];
 const post_reports = [];
 const banned_members = [];
-const tickets = [];
+const tickets = [
+  { id: 'tk1', user_id: 'u1', event_id: 'e11', event_title: 'Zimbabwe Heritage Day Celebration',
+    access: 'General Admission', status: 'ACTIVE', date: atDay(-14, 18, 0).date, time: fmt12(18, 0),
+    location: 'Great Hall', amount_paid: 0, purchased_at: ago(45), stripe_payment_intent_id: null, checked_in_at: null },
+  { id: 'tk2', user_id: 'u1', event_id: 'e4', event_title: 'Intro to Portrait Lighting Workshop',
+    access: 'General Admission', status: 'ACTIVE', date: atDay(4, 17, 0).date, time: fmt12(17, 0),
+    location: 'Fine Arts Studio 2', amount_paid: 15, purchased_at: ago(3), stripe_payment_intent_id: 'pi_demo_tk2', checked_in_at: null },
+
+  { id: 'tk3', user_id: 'u7', event_id: 'e13', event_title: 'Zim Vibes: Afrobeat, Amapiano & Sungura Night',
+    access: 'General Admission', status: 'USED', date: atDay(0, 20, 0).date, time: fmt12(20, 0),
+    location: 'Student Union Ballroom', amount_paid: 12, purchased_at: ago(5), stripe_payment_intent_id: 'pi_demo_tk3', checked_in_at: ago(0, 2) },
+  { id: 'tk4', user_id: 'u8', event_id: 'e13', event_title: 'Zim Vibes: Afrobeat, Amapiano & Sungura Night',
+    access: 'VIP Experience', status: 'USED', date: atDay(0, 20, 0).date, time: fmt12(20, 0),
+    location: 'Student Union Ballroom', amount_paid: 12, purchased_at: ago(4), stripe_payment_intent_id: 'pi_demo_tk4', checked_in_at: ago(0, 1) },
+  { id: 'tk5', user_id: 'u9', event_id: 'e13', event_title: 'Zim Vibes: Afrobeat, Amapiano & Sungura Night',
+    access: 'General Admission', status: 'ACTIVE', date: atDay(0, 20, 0).date, time: fmt12(20, 0),
+    location: 'Student Union Ballroom', amount_paid: 12, purchased_at: ago(2), stripe_payment_intent_id: 'pi_demo_tk5', checked_in_at: null },
+  { id: 'tk6', user_id: 'u10', event_id: 'e13', event_title: 'Zim Vibes: Afrobeat, Amapiano & Sungura Night',
+    access: 'General Admission', status: 'ACTIVE', date: atDay(0, 20, 0).date, time: fmt12(20, 0),
+    location: 'Student Union Ballroom', amount_paid: 12, purchased_at: ago(1), stripe_payment_intent_id: 'pi_demo_tk6', checked_in_at: null },
+];
 const event_view_events = [];
 const archived_events = [];
 const feedback = [];

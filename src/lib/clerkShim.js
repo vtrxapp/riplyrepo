@@ -12,13 +12,13 @@ const isDemo = import.meta.env.VITE_DEMO_MODE === 'true'
 
 const demoUser = {
   id: DEMO_USER_ID,
-  firstName: 'Jordan',
-  lastName: 'Blake',
-  fullName: 'Jordan Blake',
-  username: 'jordanblake',
+  firstName: 'Nhamo',
+  lastName: 'Masanganise',
+  fullName: 'Nhamo Masanganise',
+  username: 'nhamomasanganise',
   imageUrl: 'https://i.pravatar.cc/200?img=12',
-  primaryEmailAddress: { emailAddress: 'jordan.blake@riply.app' },
-  emailAddresses: [{ emailAddress: 'jordan.blake@riply.app' }],
+  primaryEmailAddress: { emailAddress: 'nhamo.masanganise@riply.app' },
+  emailAddresses: [{ emailAddress: 'nhamo.masanganise@riply.app' }],
 }
 
 const noop = async () => {}

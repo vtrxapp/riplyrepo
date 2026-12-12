@@ -320,8 +320,11 @@ const rpcHandlers = {
   check_in_ticket: (params) => {
     const ticketId = pick(params, 'p_ticket_id', 'ticket_id')
     const ticket = getTable('tickets').find((t) => t.id === ticketId)
-    if (ticket) ticket.checked_in = true
-    return { data: { valid: !!ticket, ticket: ticket ? cloneRow(ticket) : null }, error: null }
+    if (!ticket) return { data: [], error: null }
+    ticket.status = 'USED'
+    ticket.checked_in_at = new Date().toISOString()
+    const user = getTable('users').find((u) => u.id === ticket.user_id)
+    return { data: [{ user_name: user ? user.name : 'Guest', access: ticket.access }], error: null }
   },
 
   create_admin_thread: (params) => {

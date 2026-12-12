@@ -53,10 +53,10 @@ const GRAD = {
 };
 
 // ─────────────────────────────────────────────
-// Users — demo visitor is "Nhamo Masanganise" (u1)
+// Users — demo visitor is "Nhamo M" (u1)
 // ─────────────────────────────────────────────
 const users = [
-  { id: 'u1', name: 'Nhamo Masanganise', email: 'nhamo.masanganise@riply.app', avatar_url: avatar(12), avatar_color: GRAD.blue,
+  { id: 'u1', name: 'Nhamo M', email: 'nhamo.masanganise@riply.app', avatar_url: null, avatar_color: GRAD.blue,
     role: 'organizer', university: 'Riply University', campus: 'Main Campus', program: 'Media & Communications', year: '3rd Year' },
   { id: 'u2', name: 'Maya Chen', email: 'maya.chen@riply.app', avatar_url: avatar(5), avatar_color: GRAD.pink,
     role: 'student', university: 'Riply University', campus: 'Main Campus', program: 'Fine Arts', year: '4th Year' },
@@ -217,7 +217,7 @@ const events = (() => {
     { id: 'e2', title: 'Campus Career Fair 2027', description: 'Over 40 employers on campus for a day — internships, grad roles, and a resume clinic running all afternoon.',
       category: 'career', tags: ['career'], location: 'Great Hall', venue: 'Great Hall', room: null, is_online: false,
       ...t5, start_time: fmt12(10, 0), time_range: `${fmt12(10, 0)} – ${fmt12(16, 0)}`, image_url: photo('photo-1515169067868-5387ec356754'),
-      price: 'Free', capacity: null, group_id: null, is_public: true, user_id: 'u1', org: 'Nhamo Masanganise', org_initial: 'N',
+      price: 'Free', capacity: null, group_id: null, is_public: true, user_id: 'u1', org: 'Nhamo M', org_initial: 'N',
       attendee_count: 612, likes: 204, saves: 150, shares: 61, trending: true, views_count: 2300, status: 'published', created_at: ago(20) },
 
     { id: 'e3', title: 'Golden Hour Photo Walk', description: 'A relaxed walk through the botanical gardens right as the light turns gold. All skill levels, phone cameras welcome.',
@@ -266,7 +266,7 @@ const events = (() => {
     { id: 'e10', title: 'Battle of the Bands: Campus Finals', description: 'Six student bands, one trophy. Doors open early for the food trucks — this one sells out every year.',
       category: 'festival', tags: ['festival'], location: 'Quad Amphitheater', venue: 'Quad Amphitheater', room: null, is_online: false,
       ...t4, start_time: fmt12(15, 0), time_range: `${fmt12(15, 0)} – ${fmt12(22, 0)}`, image_url: photo('photo-1540575467063-178a50c2df87'),
-      price: '10', capacity: 500, group_id: null, is_public: true, user_id: 'u1', org: 'Nhamo Masanganise', org_initial: 'N',
+      price: '10', capacity: 500, group_id: null, is_public: true, user_id: 'u1', org: 'Nhamo M', org_initial: 'N',
       attendee_count: 318, likes: 140, saves: 88, shares: 34, trending: true, views_count: 1850, status: 'published', created_at: ago(30),
       original_price: '15' },
 
@@ -285,7 +285,7 @@ const events = (() => {
     { id: 'e13', title: 'Zim Vibes: Afrobeat, Amapiano & Sungura Night', description: 'DJ sets running sungura, amapiano, and afrobeat back to back all night — doors at 8, no cover before 9.',
       category: 'festival', tags: ['festival'], location: 'Student Union Ballroom', venue: 'Student Union Ballroom', room: null, is_online: false,
       ...t0zim, start_time: fmt12(20, 0), time_range: `${fmt12(20, 0)} – ${fmt12(23, 59)}`, image_url: photo('photo-1470225620780-dba8ba36b745'),
-      price: '12', capacity: 200, group_id: null, is_public: true, user_id: 'u1', org: 'Nhamo Masanganise', org_initial: 'N',
+      price: '12', capacity: 200, group_id: null, is_public: true, user_id: 'u1', org: 'Nhamo M', org_initial: 'N',
       attendee_count: 96, likes: 58, saves: 22, shares: 9, trending: true, views_count: 740, status: 'published', created_at: ago(10) },
   ];
 })();
@@ -382,7 +382,7 @@ const posts = [
     images: [photo('photo-1452587925148-ce544e77e70d')], created_at: ago(4) },
 
   { id: 'p7', group_id: 'g2', user_id: 'u1', content: 'Finally got a shot I\'m proud of with the club\'s 50mm — thanks to whoever left the lens cleaning kit in the gear closet, lifesaver.', text: 'Finally got a shot I\'m proud of with the club\'s 50mm — thanks to whoever left the lens cleaning kit in the gear closet, lifesaver.',
-    author_name: 'Nhamo Masanganise', author_initial: 'N', author_color: GRAD.blue, avatar_url: avatar(12), author_is_group: false,
+    author_name: 'Nhamo M', author_initial: 'N', author_color: GRAD.blue, avatar_url: null, author_is_group: false,
     status: 'published', likes_count: 21, comment_count: 2, created_at: ago(6) },
 
   { id: 'p8', group_id: 'g2', user_id: 'u8', content: 'Reminder: portrait lighting workshop is paid ($15) to cover studio time, but we\'ve got two scholarship spots — comment if you\'d like one, no questions asked.', text: 'Reminder: portrait lighting workshop is paid ($15) to cover studio time, but we\'ve got two scholarship spots — comment if you\'d like one, no questions asked.',
@@ -408,7 +408,7 @@ const posts = [
     status: 'published', likes_count: 11, comment_count: 4, created_at: ago(2) },
 
   { id: 'p13', group_id: 'g6', user_id: 'u1', content: 'Does anyone have the judging rubric from last year\'s invitational? Trying to calibrate my prep against how we\'ll actually be scored.', text: 'Does anyone have the judging rubric from last year\'s invitational? Trying to calibrate my prep against how we\'ll actually be scored.',
-    author_name: 'Nhamo Masanganise', author_initial: 'N', author_color: GRAD.blue, avatar_url: avatar(12), author_is_group: false,
+    author_name: 'Nhamo M', author_initial: 'N', author_color: GRAD.blue, avatar_url: null, author_is_group: false,
     status: 'published', likes_count: 5, comment_count: 2, created_at: ago(5) },
 
   { id: 'p14', group_id: 'g3', user_id: 'u4', content: 'Demo Day lineup is locked — 9 projects, 5 minutes each, and a panel of alumni now working at some genuinely great companies. So proud of this cohort.', text: 'Demo Day lineup is locked — 9 projects, 5 minutes each, and a panel of alumni now working at some genuinely great companies. So proud of this cohort.',
@@ -425,12 +425,12 @@ const posts = [
 const post_comments = [
   { id: 'cm1', post_id: 'p1', user_id: 'u9', content: 'Can\'t wait, see you all there!', author_name: 'Marcus Webb', author_initial: 'M', author_color: GRAD.orange, author_avatar_url: avatar(52), likes_count: 2, created_at: ago(0, 5) },
   { id: 'cm2', post_id: 'p1', user_id: 'u8', content: 'Is there still a sign-up sheet for pitching or is it full?', author_name: 'Sophia Patel', author_initial: 'S', author_color: GRAD.pink, author_avatar_url: avatar(47), likes_count: 0, created_at: ago(0, 4) },
-  { id: 'cm3', post_id: 'p1', user_id: 'u1', content: 'A couple slots left — DM me!', author_name: 'Nhamo Masanganise', author_initial: 'N', author_color: GRAD.blue, author_avatar_url: avatar(12),
+  { id: 'cm3', post_id: 'p1', user_id: 'u1', content: 'A couple slots left — DM me!', author_name: 'Nhamo M', author_initial: 'N', author_color: GRAD.blue, author_avatar_url: null,
     reply_to_id: 'cm2', reply_to_name: 'Sophia Patel', likes_count: 1, created_at: ago(0, 3) },
-  { id: 'cm4', post_id: 'p6', user_id: 'u1', content: 'The third one is incredible, what lens?', author_name: 'Nhamo Masanganise', author_initial: 'N', author_color: GRAD.blue, author_avatar_url: avatar(12), likes_count: 3, created_at: ago(4) },
+  { id: 'cm4', post_id: 'p6', user_id: 'u1', content: 'The third one is incredible, what lens?', author_name: 'Nhamo M', author_initial: 'N', author_color: GRAD.blue, author_avatar_url: null, likes_count: 3, created_at: ago(4) },
   { id: 'cm5', post_id: 'p6', user_id: 'u2', content: 'Club\'s 85mm 1.8 — borrow it any time!', author_name: 'Maya Chen', author_initial: 'M', author_color: GRAD.pink, author_avatar_url: avatar(5),
-    reply_to_id: 'cm4', reply_to_name: 'Nhamo Masanganise', likes_count: 2, created_at: ago(3, 20) },
-  { id: 'cm6', post_id: 'p9', user_id: 'u1', content: 'Setting an alarm right now, see you at the trailhead!', author_name: 'Nhamo Masanganise', author_initial: 'N', author_color: GRAD.blue, author_avatar_url: avatar(12), likes_count: 1, created_at: ago(0, 12) },
+    reply_to_id: 'cm4', reply_to_name: 'Nhamo M', likes_count: 2, created_at: ago(3, 20) },
+  { id: 'cm6', post_id: 'p9', user_id: 'u1', content: 'Setting an alarm right now, see you at the trailhead!', author_name: 'Nhamo M', author_initial: 'N', author_color: GRAD.blue, author_avatar_url: null, likes_count: 1, created_at: ago(0, 12) },
 ];
 
 // ─────────────────────────────────────────────

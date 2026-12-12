@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react'
-import { useUser } from '@clerk/clerk-react'
+import { useUser } from '../lib/clerkShim'
 import { supabase } from '../lib/supabase'
 import { formatRelativeTime as formatTime } from '../lib/formatTime'
 

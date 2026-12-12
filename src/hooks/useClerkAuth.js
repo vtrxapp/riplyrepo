@@ -1,5 +1,5 @@
 import { useRef, useEffect, useState } from 'react'
-import { useSignIn, useSignUp, useUser } from '@clerk/clerk-react'
+import { useSignIn, useSignUp, useUser } from '../lib/clerkShim'
 import { supabase } from '../lib/supabase'
 
 // Preference order when Clerk offers more than one second-factor option --

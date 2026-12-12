@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from 'react'
-import { useUser } from '@clerk/clerk-react'
+import { useUser } from '../lib/clerkShim'
 import { supabase } from '../lib/supabase'
 import { deriveAvatarColor } from './useCurrentUser'
 import { formatChatTimestamp as formatTime } from '../lib/formatTime'

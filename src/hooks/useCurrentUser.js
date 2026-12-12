@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from 'react'
-import { useUser, useClerk } from '@clerk/clerk-react'
+import { useUser, useClerk } from '../lib/clerkShim'
 import { supabase } from '../lib/supabase'
 
 const AVATAR_COLORS = [

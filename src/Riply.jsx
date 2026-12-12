@@ -1,6 +1,6 @@
 // Riply v1.0
 import { useState, useEffect, useRef, useCallback, useMemo, Fragment } from "react";
-import { useUser } from "@clerk/clerk-react";
+import { useUser } from "./lib/clerkShim";
 import { useClerkAuth } from "./hooks/useClerkAuth";
 import { useCurrentUser, deriveAvatarColor } from "./hooks/useCurrentUser";
 import { useNotifications } from "./hooks/useNotifications";

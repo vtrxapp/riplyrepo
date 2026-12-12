@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, Component } from 'react'
-import { useAuth } from '@clerk/clerk-react'
+import { useAuth } from './lib/clerkShim'
 import RiplyApp from './Riply.jsx'
 
 // Catches uncaught render/lifecycle errors from anywhere in the app so a bug

@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import { useUser } from '@clerk/clerk-react'
+import { useUser } from '../lib/clerkShim'
 import { supabase } from '../lib/supabase'
 import { safeExt } from './useUpload'
 

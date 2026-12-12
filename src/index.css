@@ -33,3 +33,86 @@ button, input, select, textarea {
     font-size: 16px !important;
   }
 }
+
+/* ── Demo build: phone-shell presentation ──────────────────────────
+   Riply is a phone app; shown full-bleed in a desktop browser (the normal
+   way someone opens a portfolio link) it just reads as a stretched
+   website. Below the breakpoint this is a no-op passthrough -- an actual
+   phone opening the same URL still gets the ordinary full-screen app. */
+.demo-stage {
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.demo-phone {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.demo-phone-screen {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+@media (min-width: 640px) {
+  .demo-stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+      radial-gradient(ellipse 900px 600px at 50% -10%, rgba(25, 191, 255, 0.16), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 100% 100%, rgba(124, 92, 255, 0.14), transparent 55%),
+      #0B0F19;
+    padding: 24px 16px;
+  }
+
+  .demo-phone {
+    /* Tied directly to the viewport (minus the stage's own padding) rather
+       than a percentage, so the inner screen always gets at least as much
+       height as a real device would -- a percentage-of-flex-child height
+       here was shrinking the frame just enough to clip the fixed bottom
+       nav bar on shorter desktop windows. */
+    width: 390px;
+    height: calc(100dvh - 48px);
+    max-height: 844px;
+    background: #000;
+    border-radius: 54px;
+    padding: 12px;
+    box-shadow:
+      0 50px 100px -20px rgba(0, 0, 0, 0.65),
+      0 25px 50px -12px rgba(0, 0, 0, 0.5),
+      0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+  }
+
+  .demo-phone-screen {
+    position: relative;
+    border-radius: 42px;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+  }
+
+  /* RiplyApp's own root element hardcodes height:100dvh (correct for a real
+     mobile browser, where it tracks the chrome-aware viewport) -- inside
+     the phone shell that needs to respect the frame's own height instead,
+     so it isn't a percentage this stylesheet could just resolve normally. */
+  .demo-phone-screen > div {
+    height: 100% !important;
+  }
+
+  /* Dynamic-island-style notch */
+  .demo-phone-screen::after {
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 96px;
+    height: 24px;
+    background: #000;
+    border-radius: 999px;
+    z-index: 999;
+    pointer-events: none;
+  }
+}
